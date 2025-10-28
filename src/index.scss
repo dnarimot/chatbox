@@ -1,5 +1,3 @@
-@use 'sass:meta';
-
 html > body {
     /* font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
         Arial, sans-serif; */
@@ -13,7 +11,7 @@ html[data-theme='dark'] {
     // ------------ highlight.js ---------------
 
     // https://stackoverflow.com/questions/59257368/how-to-dynamically-change-the-theme-using-highlight-js
-    @include meta.load-css('highlight.js/styles/github-dark');
+    @import 'highlight.js/styles/github-dark.css';
 
     // ------------ 滚动条 ---------------
 
@@ -62,7 +60,7 @@ html[data-theme='light'] {
     // ------------ highlight.js ---------------
 
     // https://stackoverflow.com/questions/59257368/how-to-dynamically-change-the-theme-using-highlight-js
-    @include meta.load-css('highlight.js/styles/github');
+    @import 'highlight.js/styles/github.css';
 
     // ------------ 滚动条 ---------------
 

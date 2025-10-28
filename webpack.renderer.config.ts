@@ -1,7 +1,7 @@
 import type { Configuration } from 'webpack';
 
-import { rules } from './webpack.rules';
-import { plugins } from './webpack.plugins';
+import { rules } from './webpack.rules.ts';
+import { plugins } from './webpack.plugins.ts';
 
 rules.push(
   {
@@ -10,7 +10,16 @@ rules.push(
   },
   {
       test: /\.s[ca]ss$/,
-      use: [{ loader: 'style-loader' }, { loader: 'css-loader' }, 'sass-loader'],
+      use: [
+          { loader: 'style-loader' }, 
+          { loader: 'css-loader' }, 
+          { 
+              loader: 'sass-loader',
+              options: {
+                  api: 'modern'
+              }
+          }
+      ],
   }
 );
 

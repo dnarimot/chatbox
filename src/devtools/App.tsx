@@ -202,7 +202,7 @@ function Main() {
                                         }}
                                         deleteMe={() => store.deleteChatSession(session)}
                                         copyMe={() => {
-                                            const newSession = createSession(session.name + ' Copyed')
+                                            const newSession = createSession(session.name + ' Copied')
                                             newSession.messages = session.messages
                                             store.createChatSession(newSession, ix)
                                         }}
@@ -423,7 +423,7 @@ function MessageInput(props: {
         if (event) {
             event.preventDefault()
         }
-        if (messageInput.length === 0) {
+        if (messageInput.trim().length === 0) {
             return
         }
         props.onSubmit(createMessage('user', messageInput))
